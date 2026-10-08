@@ -20,105 +20,184 @@ interface DeezerTrackData {
   link: string;
 }
 
-let track: DeezerTrackData | null = null;
+const DEFAULT_TRACK: DeezerTrackData = {
+  title: "The Logical Song",
+  artist: { name: "Supertramp" },
+  album: { cover_medium: "https://cdn-images.dzcdn.net/images/cover/6e982953fde60522577ef2958a17faa2/250x250-000000-80-0-0.jpg" },
+  preview: "",
+  link: "https://www.deezer.com/track/2503274"
+};
+
+let track: DeezerTrackData = DEFAULT_TRACK;
 
 try {
   const res = await fetch(`https://api.deezer.com/track/${trackId}`);
   if (res.ok) {
-    track = await res.json();
+    const data = await res.json();
+    if (data && data.title) {
+      track = data;
+    }
   }
 } catch (error) {
   console.error("Error al obtener la canción de Deezer:", error);
 }
 ---
 
-{track && (
-  <div class="mt-6 p-4 rounded-xl border border-gray-700/80 bg-gray-900/60 backdrop-blur-md flex flex-col gap-3 shadow-lg hover:border-yellow-400/60 transition-all duration-300 group max-w-md">
-    <div class="flex items-center justify-between">
-      <span class="text-xs font-semibold text-yellow-400 flex items-center gap-1.5 uppercase tracking-wider">
-        <MusicIcon class="size-4 text-yellow-400" />
-        {badgeText}
-      </span>
-      <span id="equalizer-bar" class="hidden flex items-end gap-0.5 h-3">
-        <span class="w-0.5 bg-yellow-400 h-full animate-bounce"></span>
-        <span class="w-0.5 bg-yellow-400 h-2/3 animate-bounce [animation-delay:0.2s]"></span>
-        <span class="w-0.5 bg-yellow-400 h-4/5 animate-bounce [animation-delay:0.4s]"></span>
-      </span>
-    </div>
-
-    <div class="flex items-center gap-3.5">
-      <div class="relative group/cover flex-shrink-0">
-        <img 
-          src={track.album.cover_medium} 
-          alt={track.title} 
-          class="size-14 rounded-lg object-cover shadow-md transition-transform duration-300 group-hover/cover:scale-105"
-        />
-        <button 
-          id="music-play-btn"
-          aria-label="Reproducir canción"
-          class="absolute inset-0 bg-black/50 hover:bg-black/40 rounded-lg flex items-center justify-center transition-all duration-200 cursor-pointer"
-        >
-          <svg id="play-icon" class="size-6 text-yellow-400 fill-current translate-x-0.5" viewBox="0 0 24 24">
-            <path d="M8 5v14l11-7z"/>
-          </svg>
-          <svg id="pause-icon" class="size-6 text-yellow-400 fill-current hidden" viewBox="0 0 24 24">
-            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-          </svg>
-        </button>
-      </div>
-
-      <div class="flex flex-col min-w-0 flex-1">
-        <span 
-          class="text-sm font-bold text-white truncate"
-          title={track.title}
-        >
-          {track.title}
-        </span>
-        <span class="text-xs text-gray-400 truncate" title={track.artist.name}>
-          {track.artist.name}
-        </span>
-      </div>
-    </div>
-
-    <audio id="music-audio" src={track.preview} preload="none"></audio>
+<div class="mt-6 p-4 rounded-xl border border-gray-700/80 bg-gray-900/60 backdrop-blur-md flex flex-col gap-3 shadow-lg hover:border-yellow-400/60 transition-all duration-300 group max-w-md">
+  <div class="flex items-center justify-between">
+    <span class="text-xs font-semibold text-yellow-400 flex items-center gap-1.5 uppercase tracking-wider">
+      <MusicIcon class="size-4 text-yellow-400" />
+      {badgeText}
+    </span>
+    <span id="equalizer-bar" class="hidden flex items-end gap-0.5 h-3">
+      <span class="w-0.5 bg-yellow-400 h-full animate-bounce"></span>
+      <span class="w-0.5 bg-yellow-400 h-2/3 animate-bounce [animation-delay:0.2s]"></span>
+      <span class="w-0.5 bg-yellow-400 h-4/5 animate-bounce [animation-delay:0.4s]"></span>
+    </span>
   </div>
-)}
+
+  <div class="flex items-center gap-3.5">
+    <div class="relative group/cover flex-shrink-0">
+      <img 
+        src={track.album.cover_medium} 
+        alt={track.title} 
+        class="size-14 rounded-lg object-cover shadow-md transition-transform duration-300 group-hover/cover:scale-105"
+      />
+      <button 
+        id="music-play-btn"
+        data-track-id={trackId}
+        aria-label="Reproducir canción"
+        class="absolute inset-0 bg-black/50 hover:bg-black/40 rounded-lg flex items-center justify-center transition-all duration-200 cursor-pointer"
+      >
+        <svg id="play-icon" class="size-6 text-yellow-400 fill-current translate-x-0.5" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+        <svg id="pause-icon" class="size-6 text-yellow-400 fill-current hidden" viewBox="0 0 24 24">
+          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+        </svg>
+        <span id="loading-spinner" class="hidden size-5 border-2 border-yellow-400 border-t-transparent rounded-full animate-spin"></span>
+      </button>
+    </div>
+
+    <div class="flex flex-col min-w-0 flex-1">
+      <span 
+        class="text-sm font-bold text-white truncate"
+        title={track.title}
+      >
+        {track.title}
+      </span>
+      <span class="text-xs text-gray-400 truncate" title={track.artist.name}>
+        {track.artist.name}
+      </span>
+    </div>
+  </div>
+
+  <audio id="music-audio" src={track.preview} preload="none"></audio>
+</div>
 
 <script>
+  const fetchFreshPreviewUrl = (trackId: string): Promise<string | null> => {
+    return new Promise((resolve) => {
+      const cbName = 'dz_cb_' + Math.random().toString(36).substring(2, 9);
+      let script: HTMLScriptElement;
+
+      const timeout = setTimeout(() => {
+        cleanup();
+        resolve(null);
+      }, 5000);
+
+      const cleanup = () => {
+        clearTimeout(timeout);
+        delete (window as any)[cbName];
+        if (script && script.parentNode) {
+          script.parentNode.removeChild(script);
+        }
+      };
+
+      (window as any)[cbName] = (data: any) => {
+        cleanup();
+        if (data && data.preview) {
+          resolve(data.preview);
+        } else {
+          resolve(null);
+        }
+      };
+
+      script = document.createElement("script");
+      script.src = `https://api.deezer.com/track/${trackId}?output=jsonp&callback=${cbName}`;
+      script.onerror = () => {
+        cleanup();
+        resolve(null);
+      };
+
+      document.head.appendChild(script);
+    });
+  };
+
   const setupMusicPlayer = () => {
     const audio = document.getElementById("music-audio") as HTMLAudioElement | null;
-    const playBtn = document.getElementById("music-play-btn");
+    const playBtn = document.getElementById("music-play-btn") as HTMLButtonElement | null;
     const playIcon = document.getElementById("play-icon");
     const pauseIcon = document.getElementById("pause-icon");
     const equalizer = document.getElementById("equalizer-bar");
+    const spinner = document.getElementById("loading-spinner");
 
     if (!audio || !playBtn || !playIcon || !pauseIcon || !equalizer) return;
 
-    playBtn.addEventListener("click", () => {
-      if (audio.paused) {
-        audio.play();
+    let isLoading = false;
+
+    const showState = (state: 'playing' | 'paused' | 'loading') => {
+      if (state === 'loading') {
+        playIcon.classList.add("hidden");
+        pauseIcon.classList.add("hidden");
+        if (spinner) spinner.classList.remove("hidden");
+        equalizer.classList.add("hidden");
+      } else if (state === 'playing') {
         playIcon.classList.add("hidden");
         pauseIcon.classList.remove("hidden");
+        if (spinner) spinner.classList.add("hidden");
         equalizer.classList.remove("hidden");
       } else {
-        audio.pause();
         playIcon.classList.remove("hidden");
         pauseIcon.classList.add("hidden");
+        if (spinner) spinner.classList.add("hidden");
         equalizer.classList.add("hidden");
+      }
+    };
+
+    playBtn.addEventListener("click", async () => {
+      if (isLoading) return;
+
+      if (audio.paused) {
+        showState('loading');
+        isLoading = true;
+
+        const trackId = playBtn.getAttribute("data-track-id") || "2503274";
+
+        try {
+          // Fetch a fresh Deezer preview URL dynamically on play to prevent expired token DOMExceptions
+          const freshPreview = await fetchFreshPreviewUrl(trackId);
+          if (freshPreview) {
+            audio.src = freshPreview;
+          }
+
+          await audio.play();
+          showState('playing');
+        } catch (err) {
+          console.error("Audio playback error:", err);
+          showState('paused');
+        } finally {
+          isLoading = false;
+        }
+      } else {
+        audio.pause();
+        showState('paused');
       }
     });
 
-    audio.addEventListener("ended", () => {
-      playIcon.classList.remove("hidden");
-      pauseIcon.classList.add("hidden");
-      equalizer.classList.add("hidden");
-    });
-
-    audio.addEventListener("pause", () => {
-      playIcon.classList.remove("hidden");
-      pauseIcon.classList.add("hidden");
-      equalizer.classList.add("hidden");
-    });
+    audio.addEventListener("ended", () => showState('paused'));
+    audio.addEventListener("pause", () => showState('paused'));
+    audio.addEventListener("error", () => showState('paused'));
   };
 
   document.addEventListener("DOMContentLoaded", setupMusicPlayer);

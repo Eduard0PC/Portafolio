@@ -1,0 +1,126 @@
+---
+import MusicIcon from "./icons/MusicIcon.astro";
+import { MUSIC_CONFIG } from "@/config/music.js";
+
+interface Props {
+  trackId?: string;
+  badgeText?: string;
+}
+
+const { 
+  trackId = MUSIC_CONFIG.trackId, 
+  badgeText = "Escuchando mientras programo" 
+} = Astro.props;
+
+interface DeezerTrackData {
+  title: string;
+  artist: { name: string };
+  album: { cover_medium: string };
+  preview: string;
+  link: string;
+}
+
+let track: DeezerTrackData | null = null;
+
+try {
+  const res = await fetch(`https://api.deezer.com/track/${trackId}`);
+  if (res.ok) {
+    track = await res.json();
+  }
+} catch (error) {
+  console.error("Error al obtener la canción de Deezer:", error);
+}
+---
+
+{track && (
+  <div class="mt-6 p-4 rounded-xl border border-gray-700/80 bg-gray-900/60 backdrop-blur-md flex flex-col gap-3 shadow-lg hover:border-yellow-400/60 transition-all duration-300 group max-w-md">
+    <div class="flex items-center justify-between">
+      <span class="text-xs font-semibold text-yellow-400 flex items-center gap-1.5 uppercase tracking-wider">
+        <MusicIcon class="size-4 text-yellow-400" />
+        {badgeText}
+      </span>
+      <span id="equalizer-bar" class="hidden flex items-end gap-0.5 h-3">
+        <span class="w-0.5 bg-yellow-400 h-full animate-bounce"></span>
+        <span class="w-0.5 bg-yellow-400 h-2/3 animate-bounce [animation-delay:0.2s]"></span>
+        <span class="w-0.5 bg-yellow-400 h-4/5 animate-bounce [animation-delay:0.4s]"></span>
+      </span>
+    </div>
+
+    <div class="flex items-center gap-3.5">
+      <div class="relative group/cover flex-shrink-0">
+        <img 
+          src={track.album.cover_medium} 
+          alt={track.title} 
+          class="size-14 rounded-lg object-cover shadow-md transition-transform duration-300 group-hover/cover:scale-105"
+        />
+        <button 
+          id="music-play-btn"
+          aria-label="Reproducir canción"
+          class="absolute inset-0 bg-black/50 hover:bg-black/40 rounded-lg flex items-center justify-center transition-all duration-200 cursor-pointer"
+        >
+          <svg id="play-icon" class="size-6 text-yellow-400 fill-current translate-x-0.5" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg id="pause-icon" class="size-6 text-yellow-400 fill-current hidden" viewBox="0 0 24 24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex flex-col min-w-0 flex-1">
+        <span 
+          class="text-sm font-bold text-white truncate"
+          title={track.title}
+        >
+          {track.title}
+        </span>
+        <span class="text-xs text-gray-400 truncate" title={track.artist.name}>
+          {track.artist.name}
+        </span>
+      </div>
+    </div>
+
+    <audio id="music-audio" src={track.preview} preload="none"></audio>
+  </div>
+)}
+
+<script>
+  const setupMusicPlayer = () => {
+    const audio = document.getElementById("music-audio") as HTMLAudioElement | null;
+    const playBtn = document.getElementById("music-play-btn");
+    const playIcon = document.getElementById("play-icon");
+    const pauseIcon = document.getElementById("pause-icon");
+    const equalizer = document.getElementById("equalizer-bar");
+
+    if (!audio || !playBtn || !playIcon || !pauseIcon || !equalizer) return;
+
+    playBtn.addEventListener("click", () => {
+      if (audio.paused) {
+        audio.play();
+        playIcon.classList.add("hidden");
+        pauseIcon.classList.remove("hidden");
+        equalizer.classList.remove("hidden");
+      } else {
+        audio.pause();
+        playIcon.classList.remove("hidden");
+        pauseIcon.classList.add("hidden");
+        equalizer.classList.add("hidden");
+      }
+    });
+
+    audio.addEventListener("ended", () => {
+      playIcon.classList.remove("hidden");
+      pauseIcon.classList.add("hidden");
+      equalizer.classList.add("hidden");
+    });
+
+    audio.addEventListener("pause", () => {
+      playIcon.classList.remove("hidden");
+      pauseIcon.classList.add("hidden");
+      equalizer.classList.add("hidden");
+    });
+  };
+
+  document.addEventListener("DOMContentLoaded", setupMusicPlayer);
+  document.addEventListener("astro:page-load", setupMusicPlayer);
+</script>

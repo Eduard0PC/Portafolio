@@ -12,6 +12,7 @@ import Experience from "@/components/Experience.astro";
 import LinkedinIcon from "@/components/icons/LinkedinIcon.astro";
 import Certifications from "@/components/Certifications.astro";
 import CertificateModal from "@/components/CertificateModal.astro";
+import About from "@/components/About.astro";
 const lang = "en";
 const t = indexTranslations[lang];
 ---
@@ -58,37 +59,7 @@ const t = indexTranslations[lang];
 			</div>
 		</section>
 		<section id="about" class="scroll-mt-28 mt-20">
-			<div
-				class="container mx-auto max-w-[90%] sm:max-w-2xl md:max-w-4xl px-6 flex flex-col-reverse md:flex-row items-center gap-12 transition-all border border-gray-700 rounded-lg p-8 shadow-lg
-				reveal opacity-0
-				bg-blue-950/20 backdrop-blur-md
-				hover:shadow-[0_0_20px_4px_rgba(255,255,255,0.5)]
-				hover:border-white
-				active:shadow-[0_0_20px_4px_rgba(255,255,255,0.5)]
-				active:border-white
-				duration-300"
-			>
-				<div class="md:w-1/2 text-center md:text-left md:mx-auto">
-					<h2 class="text-yellow-400 text-4xl font-bold mb-4">
-						{t.about.title}
-					</h2>
-					<p class="text-gray-300 text-lg leading-relaxed tracking-wide">
-						{t.about.intro}
-						<span class="text-yellow-300 font-semibold">Eduardo Poot</span>{
-							t.about.description
-						}
-						<span class="text-yellow-300">Backend/Frontend</span>
-						{t.about.closing}
-					</p>
-				</div>
-				<div class="md:w-1/2 flex justify-center">
-					<img
-						src="/me.webp"
-						alt="Eduardo Poot"
-						class="rounded-full size-64 object-cover shadow-lg animate-fade-in"
-					/>
-				</div>
-			</div>
+			<About about={t.about} />
 		</section>
 		<section id="experience" class="scroll-mt-28 mt-20">
 			<h2 class="text-yellow-400 text-center text-4xl font-bold mb-4">

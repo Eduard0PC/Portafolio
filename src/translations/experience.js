@@ -19,6 +19,12 @@ export const experienceTranslations = {
                 institution: 'Plenumsoft',
                 date: 'Enero 2026 - Actualidad',
                 description: 'Participación en el programa de Modelo Dual, donde estoy adquiriendo experiencia laboral en el desarrollo de software y aplicando mis conocimientos en proyectos reales.'
+            },
+            {
+                title: 'Nasa Space Apps Challenge 2026',
+                institution: 'NASA',
+                date: 'Noviembre 2026',
+                description: 'Participación en el hackathon internacional de la NASA, donde mi equipo y yo desarrollamos una aplicación web para el trazado de rutas en Marte utilizando datos recolectados y algoritmos de optimización.'
             }
         ]
     },
@@ -42,6 +48,12 @@ export const experienceTranslations = {
                 institution: 'Plenumsoft',
                 date: 'January 2026 - Present',
                 description: 'Participating in the Dual Model program, where I am gaining work experience in software development and applying my knowledge to real projects.'
+            },
+            {
+                title: 'Nasa Space Apps Challenge 2026',
+                institution: 'NASA',
+                date: 'November 2026',
+                description: 'Participated in the international NASA hackathon, where my team and I developed a web application for route mapping on Mars using collected data and optimization algorithms.'
             }
         ]
     }

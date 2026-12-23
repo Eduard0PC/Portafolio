@@ -15,6 +15,7 @@ import BootstrapIcon from "@/components/icons/tech/BootstrapIcon.astro";
 import FlutterIcon from "@/components/icons/tech/FlutterIcon.astro";
 import CSharpIcon from "@/components/icons/tech/CSharpIcon.astro";
 import JavaIcon from "@/components/icons/tech/JavaIcon.astro";
+import PythonIcon from "@/components/icons/tech/PythonIcon.astro";
 
 export const projectsTranslations = {
     es: {
@@ -33,6 +34,20 @@ export const projectsTranslations = {
                 description: 'Generador de curriculums con inteligencia artificial.',
                 codeLink: 'https://github.com/Eduard0PC/Cveria',
                 previewLink: 'https://cveria.vercel.app/'
+            },
+            {
+                technologies: [
+                    { name: 'Angular', icon: AngularIcon, colorBack: 'bg-red-300/10', colorBorder: 'border-red-300' },
+                    { name: 'TS', icon: TsIcon, colorBack: 'bg-blue-400/10', colorBorder: 'border-blue-400' },
+                    { name: 'Tailwind', icon: TailwindIcon, colorBack: 'bg-blue-300/10', colorBorder: 'border-blue-300' },
+                    { name: 'Python', icon: PythonIcon, colorBack: 'bg-yellow-300/10', colorBorder: 'border-yellow-300' },
+                    { name: 'PostgreSQL', icon: PostgreIcon, colorBack: 'bg-white/10', colorBorder: 'border-blue-300' },
+                ],
+                title: 'Mapte',
+                image: 'proyects/mapte.webp',
+                description: 'Aplicación web para trazado de rutas en Marte usando datos recolectados y algoritmos de optimización.',
+                codeLink: 'https://github.com/Eduard0PC/Mapte',
+                previewLink: 'https://mapte-ta1b.onrender.com/'
             },
             {
                 technologies: [
@@ -108,28 +123,6 @@ export const projectsTranslations = {
                 codeLink: 'https://github.com/Eduard0PC/MusicSearch',
                 previewLink: 'https://music-search-lab.vercel.app/'
             },
-            {
-                technologies: [
-                    { name: 'Flutter', icon: FlutterIcon, colorBack: 'bg-blue-300/10', colorBorder: 'border-blue-300' },
-                ],
-                title: 'Music Test App',
-                image: 'proyects/musictestapp.webp',
-                description: 'Aplicación móvil para busqueda de canciones y realizar pruebas unitarias en Flutter.',
-                codeLink: 'https://github.com/Eduard0PC/Music-TestApp',
-            }
-            /*
-            {
-                technologies: [
-                    { name: 'Astro', icon: AstroIcon, colorBack: 'bg-orange-400/10', colorBorder: 'border-orange-300' },
-                    { name: 'JS', icon: JsIcon, colorBack: 'bg-yellow-300/10', colorBorder: 'border-yellow-300' },
-                    { name: 'Tailwind', icon: TailwindIcon, colorBack: 'bg-blue-300/10', colorBorder: 'border-blue-300' },
-                ],
-                title: 'Portafolio',
-                image: 'proyects/portafolio.webp',
-                description: 'Portafolio personal en donde muestro mis proyectos y habilidades.',
-                codeLink: 'https://github.com/Eduard0PC/Portafolio',
-                previewLink: 'https://eduardopoot.vercel.app/'
-            },*/
         ]
     },
     en: {
@@ -148,6 +141,20 @@ export const projectsTranslations = {
                 description: 'AI-powered resume generator.',
                 codeLink: 'https://github.com/Eduard0PC/Cveria',
                 previewLink: 'https://cveria.vercel.app/'
+            },
+            {
+                technologies: [
+                    { name: 'Angular', icon: AngularIcon, colorBack: 'bg-red-300/10', colorBorder: 'border-red-300' },
+                    { name: 'TS', icon: TsIcon, colorBack: 'bg-blue-400/10', colorBorder: 'border-blue-400' },
+                    { name: 'Tailwind', icon: TailwindIcon, colorBack: 'bg-blue-300/10', colorBorder: 'border-blue-300' },
+                    { name: 'Python', icon: PythonIcon, colorBack: 'bg-yellow-300/10', colorBorder: 'border-yellow-300' },
+                    { name: 'PostgreSQL', icon: PostgreIcon, colorBack: 'bg-white/10', colorBorder: 'border-blue-300' },
+                ],
+                title: 'Mapte',
+                image: 'proyects/mapte.webp',
+                description: "Web application for route mapping on Mars using collected data and optimization algorithms.",
+                codeLink: 'https://github.com/Eduard0PC/Mapte',
+                previewLink: 'https://mapte-ta1b.onrender.com/',
             },
             {
                 technologies: [
@@ -222,30 +229,7 @@ export const projectsTranslations = {
                 codeLink: 'https://github.com/Eduard0PC/MusicSearch',
                 previewLink: 'https://musicsearch.vercel.app/'  
             },
-            {
-                technologies: [
-                    { name: 'Flutter', icon: FlutterIcon, colorBack: 'bg-blue-300/10', colorBorder: 'border-blue-300' }
-                ],
-                title: 'Music Test App',
-                image: 'proyects/musictestapp.webp',
-                description: 'Mobile application for searching songs and performing unit tests in Flutter.',
-                codeLink: 'https://github.com/Eduard0PC/Music-TestApp',
-
-            }
-            /*
-            {
-                technologies: [
-                    { name: 'Astro', icon: AstroIcon, colorBack: 'bg-orange-400/10', colorBorder: 'border-orange-300' },
-                    { name: 'JS', icon: JsIcon, colorBack: 'bg-yellow-300/10', colorBorder: 'border-yellow-300' },
-                    { name: 'Tailwind', icon: TailwindIcon, colorBack: 'bg-blue-300/10', colorBorder: 'border-blue-300' },
-                ],
-                title: 'Portfolio',
-                image: 'proyects/portafolio.webp',
-                description: 'Personal portfolio showcasing my projects and skills.',
-                codeLink: 'https://github.com/Eduard0PC/Portafolio',
-                previewLink: 'https://eduardopoot.vercel.app/'
-            },*/
-            
+    
         ]
     }
 };

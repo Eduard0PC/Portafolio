@@ -20,10 +20,12 @@ interface Props {
 
 const { lang, title, description } = Astro.props;
 const t = indexTranslations[lang];
+// shortcut: ancho medido del header con el nombre visible, volver a medir si cambian sus textos, fuente o espaciado
+const headerWidth = { es: "1046px", en: "991px" }[lang];
 ---
 
 <Layout lang={lang} title={title} description={description}>
-  <main>
+  <main style={`--header-width: ${headerWidth}`}>
     <section id="home" class="scroll-mt-32 mt-32">
       <p
         id="main-name"
@@ -94,7 +96,7 @@ const t = indexTranslations[lang];
       <h2 class="text-yellow-400 text-center text-4xl font-bold mb-4">
         {t.certifications.title}
       </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-(--header-width) mx-auto">
         {
           t.certifications.list.map((certification) => (
             <div class="reveal opacity-0">
@@ -112,7 +114,7 @@ const t = indexTranslations[lang];
       <h2 class="text-yellow-400 text-center text-4xl font-bold mb-4">
         {t.proyects.title}
       </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-(--header-width) mx-auto">
         {
           t.proyects.list.map((project) => (
             <div class="reveal opacity-0">
@@ -131,7 +133,7 @@ const t = indexTranslations[lang];
           <a
             href="https://github.com/Eduard0PC?tab=repositories"
             target="_blank"
-            class="group block w-full border
+            class="group block max-w-[90%] sm:max-w-full mx-auto border
       		border-gray-700 rounded-md overflow-hidden bg-gray-900/50 backdrop-blur-md
       			transition-all duration-300 shadow-md
       		hover:border-white mt-10 hover:shadow-[0_0_20px_4px_rgba(255,255,255,0.5)]

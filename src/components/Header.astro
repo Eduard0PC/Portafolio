@@ -11,13 +11,13 @@ const t = headerTranslations[lang];
 ---
 
 <header class="fixed top-0 left-0 w-full z-50 flex justify-center py-10 px-6">
-  <nav class="flex gap-4 sm:gap-12">
+  <nav class="flex gap-4 min-[1100px]:gap-12">
     <a
       href="#about"
       class="cursor-pointer group relative text-white hover:text-yellow-400 transition-all duration-300 flex items-center gap-2"
     >
       <About class="size-5" />
-      <span class="hidden sm:inline">{t.about}</span>
+      <span class="sr-only min-[1100px]:not-sr-only">{t.about}</span>
       <span
         class="absolute left-0 bottom-0 h-0.5 w-0 bg-yellow-400 transition-all duration-300 group-hover:w-full"
       ></span>
@@ -27,7 +27,7 @@ const t = headerTranslations[lang];
       class="group relative text-white hover:text-yellow-400 transition-all duration-300 flex items-center gap-2"
     >
       <Experience class="size-5" />
-      <span class="hidden sm:inline">{t.experience}</span>
+      <span class="sr-only min-[1100px]:not-sr-only">{t.experience}</span>
       <span
         class="absolute left-0 bottom-0 h-0.5 w-0 bg-yellow-400 transition-all duration-300 group-hover:w-full"
       ></span>
@@ -37,7 +37,7 @@ const t = headerTranslations[lang];
       class="cursor-pointer group relative text-white hover:text-yellow-400 transition-all duration-300 flex items-center gap-2"
     >
       <Skills class="size-5" />
-      <span class="hidden sm:inline">{t.skills}</span>
+      <span class="sr-only min-[1100px]:not-sr-only">{t.skills}</span>
       <span
         class="absolute left-0 bottom-0 h-0.5 w-0 bg-yellow-400 transition-all duration-300 group-hover:w-full"
       ></span>
@@ -55,7 +55,7 @@ const t = headerTranslations[lang];
       class="group relative text-white hover:text-yellow-400 transition-all duration-300 flex items-center gap-2"
     >
       <Certification class="size-5" />
-      <span class="hidden sm:inline">{t.cert}</span>
+      <span class="sr-only min-[1100px]:not-sr-only">{t.cert}</span>
       <span
         class="absolute left-0 bottom-0 h-0.5 w-0 bg-yellow-400 transition-all duration-300 group-hover:w-full"
       ></span>
@@ -65,7 +65,7 @@ const t = headerTranslations[lang];
       class="group relative text-white hover:text-yellow-400 transition-all duration-300 flex items-center gap-2"
     >
       <Proyects class="size-5" />
-      <span class="hidden sm:inline">{t.projects}</span>
+      <span class="sr-only min-[1100px]:not-sr-only">{t.projects}</span>
       <span
         class="absolute left-0 bottom-0 h-0.5 w-0 bg-yellow-400 transition-all duration-300 group-hover:w-full"
       ></span>

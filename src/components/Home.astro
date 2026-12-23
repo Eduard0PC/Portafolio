@@ -25,7 +25,7 @@ const headerWidth = { es: "1046px", en: "991px" }[lang];
 ---
 
 <Layout lang={lang} title={title} description={description}>
-  <main style={`--header-width: ${headerWidth}`}>
+  <main style={`--header-width: min(100% - 3rem, ${headerWidth})`}>
     <section id="home" class="scroll-mt-32 mt-32">
       <p
         id="main-name"
@@ -70,7 +70,7 @@ const headerWidth = { es: "1046px", en: "991px" }[lang];
         {t.exp.title}
       </h2>
       <ol
-        class="relative border-s mt-10 max-w-xs md:max-w-3xl mx-auto px-4 border-gray-700"
+        class="relative border-s mt-10 max-w-xs md:max-w-[min(100%_-_3rem,48rem)] mx-auto px-4 border-gray-700"
       >
         {
           t.exp.list.map((exp) => (
@@ -96,7 +96,7 @@ const headerWidth = { es: "1046px", en: "991px" }[lang];
       <h2 class="text-yellow-400 text-center text-4xl font-bold mb-4">
         {t.certifications.title}
       </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-(--header-width) mx-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:max-w-(--header-width) mx-auto">
         {
           t.certifications.list.map((certification) => (
             <div class="reveal opacity-0">
@@ -114,7 +114,7 @@ const headerWidth = { es: "1046px", en: "991px" }[lang];
       <h2 class="text-yellow-400 text-center text-4xl font-bold mb-4">
         {t.proyects.title}
       </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-(--header-width) mx-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:max-w-(--header-width) mx-auto">
         {
           t.proyects.list.map((project) => (
             <div class="reveal opacity-0">
